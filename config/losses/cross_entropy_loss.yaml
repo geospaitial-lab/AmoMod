@@ -1,0 +1,8 @@
+defaults:
+  - _base_loss
+
+name: "CrossEntropyLoss"
+label_smoothing_strength: 0.0
+reduction: "mean"
+weight_key: null
+weight_mask_mapping: [1.0, 3.0]

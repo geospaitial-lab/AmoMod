@@ -1,0 +1,13 @@
+defaults:
+  - experiment: default_experiment
+  - _self_
+
+save_dir: ???
+
+hydra:
+  mode: MULTIRUN
+  run:
+    dir: ${join:${save_dir}, ${model.arch}/${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}}
+  sweep:
+    dir: ${join:${save_dir}, ${model.arch}/${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}}
+    subdir: ${sanitize:${hydra.job.override_dirname}}

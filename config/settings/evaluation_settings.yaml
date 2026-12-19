@@ -1,0 +1,14 @@
+validation:
+  patch_size: 384
+  overlap: 0.5
+  downweight_edges: true
+  logit_blur_kernel_size: null
+dataloader:
+  batch_size: 32
+  val_batch_size: 1
+  shuffle: true
+  drop_last: false
+  num_workers: 20
+  pin_memory: true
+  persistent_workers: false
+  prefetch_factor: 2

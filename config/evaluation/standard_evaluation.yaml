@@ -1,0 +1,39 @@
+# @package _global_
+defaults:
+  - /settings: evaluation_settings
+  - /preprocessor: standard_preprocessor
+  - /dataset: amomod
+  - /metrics@metrics.a: confusion_matrix_metric
+  - /metrics@metrics.b: confusion_matrix_metric
+  - /metrics@metrics.c: confusion_matrix_metric
+  - /metrics@metrics.d: confusion_matrix_metric
+  - /metrics@metrics.e: confusion_matrix_metric
+  - _self_
+
+eval_name: ${dataset.name}
+
+evaluation:
+  pred_name: "prediction"
+  class_mapping: null
+  class_names: null
+  output_mapping: null
+
+metrics:
+  b:
+    ignore_mask_key: "aux_discrete_non_overlap_mask"
+    suffix: "_overlap"
+  c:
+    pred_name: "bridges"
+    target_name: "label_bridges"
+    suffix: "_bridges"
+    background_classes: [0]
+  d:
+    pred_name: "overlapping_vegetation"
+    target_name: "label_overlapping_vegetation"
+    suffix: "_overlapping_vegetation"
+    background_classes: [0]
+  e:
+    pred_name: "solar"
+    target_name: "label_solar"
+    suffix: "_solar"
+    background_classes: [0]

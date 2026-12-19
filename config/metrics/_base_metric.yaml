@@ -1,0 +1,5 @@
+name: ???
+pred_name: "prediction"
+target_name: "target"
+suffix: ""
+num_classes: null

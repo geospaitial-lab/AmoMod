@@ -1,0 +1,156 @@
+# @package _global_
+defaults:
+  - /model: smp_model
+  - /augmentation: standard_augmentation
+  - /preprocessor: standard_preprocessor
+  - /dataset: amomod
+  - /settings: training_settings
+  - /optimizer: adamw
+  - /scheduler: cosine_annealing_warm_restarts
+  - /losses@losses.a: cross_entropy_loss
+  - /losses@losses.b: dice_loss
+  - /losses@losses.c: cross_entropy_loss
+  - /losses@losses.d: dice_loss
+  - /losses@losses.e: cross_entropy_loss
+  - /losses@losses.f: dice_loss
+  - /losses@losses.g: cross_entropy_loss
+  - /losses@losses.h: dice_loss
+  - /metrics@metrics.a: confusion_matrix_metric
+  - /metrics@metrics.b: confusion_matrix_metric
+  - /metrics@metrics.c: confusion_matrix_metric
+  - /metrics@metrics.d: confusion_matrix_metric
+  - /metrics@metrics.e: confusion_matrix_metric
+  - /metrics@metrics.f: confusion_matrix_metric
+  - /metrics@metrics.g: confusion_matrix_metric
+
+notes: "AmoMod rgbi aux heads swin."
+
+losses:
+  a:
+    weight: 0.454545
+    label_smoothing_strength: 0.05
+  b:
+    weight: 0.454545
+    smooth: 0.05
+  c:
+    weight: 0.181818
+    label_smoothing_strength: 0.05
+    pred_name: "bridges"
+    target_name: "label_bridges"
+    suffix: "_bridges"
+  d:
+    weight: 0.181818
+    smooth: 0.05
+    pred_name: "bridges"
+    target_name: "label_bridges"
+    suffix: "_bridges"
+  e:
+    weight: 0.181818
+    label_smoothing_strength: 0.05
+    pred_name: "overlapping_vegetation"
+    target_name: "label_overlapping_vegetation"
+    suffix: "_overlapping_vegetation"
+  f:
+    weight: 0.181818
+    smooth: 0.05
+    pred_name: "overlapping_vegetation"
+    target_name: "label_overlapping_vegetation"
+    suffix: "_overlapping_vegetation"
+  g:
+    weight: 0.181818
+    label_smoothing_strength: 0.05
+    pred_name: "solar"
+    target_name: "label_solar"
+    suffix: "_solar"
+  h:
+    weight: 0.181818
+    smooth: 0.05
+    pred_name: "solar"
+    target_name: "label_solar"
+    suffix: "_solar"
+
+metrics:
+  b:
+    ignore_mask_key: "aux_discrete_non_overlap_mask"
+    suffix: "_overlap"
+  c:
+    output_mapping:
+      0: [ 0, 1, 2 ]
+      1: [ 3, 4, 5, 6 ]
+      2: [ 7, 8, 9, 10, 11 ]
+    suffix: "_level_2"
+  d:
+    ignore_mask_key: "aux_discrete_non_overlap_mask"
+    output_mapping:
+      0: [ 0, 1, 2 ]
+      1: [ 3, 4, 5, 6 ]
+      2: [ 7, 8, 9, 10, 11 ]
+    suffix: "_level_2_overlap"
+  e:
+    pred_name: "bridges"
+    target_name: "label_bridges"
+    suffix: "_bridges"
+    background_classes: [0]
+  f:
+    pred_name: "overlapping_vegetation"
+    target_name: "label_overlapping_vegetation"
+    suffix: "_overlapping_vegetation"
+    background_classes: [0]
+  g:
+    pred_name: "solar"
+    target_name: "label_solar"
+    suffix: "_solar"
+    background_classes: [0]
+
+model:
+  encoder: tu-swin_base_patch4_window12_384
+  decoder: upernet
+  pretrained_weights: true
+  additional_outputs:
+    bridges:
+      num_classes: 2
+      output_name: "bridges"
+    solar:
+      num_classes: 2
+      output_name: "solar"
+    overlapping_vegetation:
+      num_classes: 2
+      output_name: "overlapping_vegetation"
+
+settings:
+  dataloader:
+    batch_size: 48
+    persistent_workers: false
+  validation:
+    patch_size: 384
+  epochs: 105
+  steps_per_epoch: 20
+  early_stopping:
+    use: false
+    patience: 25
+  checkpoint:
+    monitor: [ "${settings.val_prefix}iou" ]
+    mode: [ "max" ]
+
+optimizer:
+  per_param_options:
+    ".*bias":
+      weight_decay: 0
+  kwargs:
+    lr: 1e-4
+    weight_decay: 0.05
+
+scheduler:
+  kwargs:
+    T_0: 15
+    T_mult: 2
+
+dataset:
+  channels_to_use: ["r", "g", "b", "nir"]
+
+augmentation:
+  crop_size: 384
+  crop_scale: [ 0.5, 2.0 ]
+
+preprocessor:
+  image_size: 384

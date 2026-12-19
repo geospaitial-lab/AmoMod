@@ -1,0 +1,8 @@
+defaults:
+  - _base_scheduler
+
+name: "CosineAnnealingLR"
+type: "torch"
+kwargs:
+  T_max: ???
+  eta_min: ???

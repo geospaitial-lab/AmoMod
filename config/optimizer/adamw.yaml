@@ -1,0 +1,8 @@
+defaults:
+  - _base_optimizer
+
+name: "AdamW"
+type: "torch"
+kwargs:
+  lr: 1e-3
+  weight_decay: 0.0

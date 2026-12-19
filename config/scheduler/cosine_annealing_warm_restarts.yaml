@@ -1,0 +1,8 @@
+defaults:
+  - _base_scheduler
+
+name: "CosineAnnealingWarmRestarts"
+type: "torch"
+kwargs:
+  T_0: ???
+  T_mult: ???

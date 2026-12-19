@@ -1,0 +1,32 @@
+crop_size: 384
+crop_scale: [1.0, 1.0]
+rotate: true
+flip: true
+color_jitter:
+  probability: 0.8
+  brightness: 0.4
+  contrast: 0.4
+  saturation: 0.2
+  hue: 0.1
+gaussian_blur:
+  probability: 0.5
+  kernel_size: 9
+  sigma: [0.1, 2.0]
+gaussian_noise:
+  probability: 0.15
+  sigma: [0.0, 0.025]
+palettize:
+  probability: 0.15
+  min_colors: 256
+  max_colors: 256
+jpeg:
+  probability: ${augmentation.palettize.probability}
+  quality: [70, 100]
+mask:
+  probability: 0
+  min_patch_size: 4
+  max_patch_size_relative: 0.035
+  min_num_patches: 5
+  max_num_patches: 10
+  max_aspect_ratio: 0.5
+  fill_value: 0

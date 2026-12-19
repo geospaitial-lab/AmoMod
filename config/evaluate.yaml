@@ -1,0 +1,14 @@
+defaults:
+  - evaluation: standard_evaluation
+  - _self_
+
+save_dir: ???
+ckpt: multirun_configs/${now:%Y-%m-%d_%H-%M-%S}
+
+hydra:
+  mode: MULTIRUN
+  run:
+    dir: ${join:${save_dir}, ${save_path:${ckpt}}/${eval_name}}
+  sweep:
+    dir: ${join:${save_dir}, ${save_path:${ckpt}}/${eval_name}}
+    subdir: ""

@@ -1,0 +1,7 @@
+name: ???
+weight: 1.0
+from_logits: true
+pred_name: "prediction"
+target_name: "target"
+suffix: ""
+train_only: false

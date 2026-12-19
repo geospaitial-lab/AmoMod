@@ -1,0 +1,4 @@
+normalization: "distribution"
+image_size: null
+test_scale: null
+interpolation: "bicubic"

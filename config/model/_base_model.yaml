@@ -1,0 +1,6 @@
+arch: ???
+num_input_channels: null
+num_classes: null
+output_name: ???
+additional_outputs: null
+is_channel_adaptive: false

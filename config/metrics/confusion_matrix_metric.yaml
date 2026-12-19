@@ -1,0 +1,9 @@
+defaults:
+  - _base_metric
+
+name: "ConfusionMatrixMetric"
+selection: null
+output_type: "mean"
+background_classes: null
+output_mapping: null
+ignore_mask_key: null

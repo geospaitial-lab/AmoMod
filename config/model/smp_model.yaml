@@ -1,0 +1,9 @@
+defaults:
+  - _base_model
+
+arch: "smp_model"
+output_name: "prediction"
+
+encoder: ???
+decoder: ???
+pretrained_weights: null
